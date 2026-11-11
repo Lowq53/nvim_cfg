@@ -16,8 +16,10 @@ if vim.env.SSH_CONNECTION then
       ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
     },
     paste = {
-      ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
-      ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
+      -- OSC 52 paste waits for a terminal reply; Kitty/tmux may not reply.
+      -- Use the terminal's paste action instead of blocking Neovim.
+      ["+"] = function() return {} end,
+      ["*"] = function() return {} end,
     },
     cache_enabled = 0,
   }
