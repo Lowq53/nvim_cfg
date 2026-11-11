@@ -2,7 +2,7 @@
 
 ## Zmiana
 
-W `lua/tmp/cpy_linux.lua` provider OSC 52 dla sesji z `SSH_CONNECTION` miał nieczytelne formatowanie. Uporządkowałem definicję i dodałem `cache_enabled = 0`, aby provider nie korzystał z cache Neovima. Provider nadal obsługuje kopiowanie i wklejanie przez OSC 52. Wklejanie z lokalnego schowka wymaga, żeby terminal (oraz ewentualny tmux) obsługiwał odpowiedź na zapytanie OSC 52.
+W `lua/tmp/cpy_linux.lua` provider OSC 52 dla sesji z `SSH_CONNECTION` obsługuje kopiowanie do lokalnego schowka. Wyłączyłem cache providera. Wklejanie przez OSC 52 jest wyłączone, bo provider czeka na odpowiedź terminala nawet 10 sekund. Jeśli terminal lub tmux jej nie zwraca, Neovim zawisa na komunikacie `Waiting for OSC 52 response`. Wklejaj przez akcję wklejania Kitty, która wysyła tekst bezpośrednio do terminala.
 
 Poza SSH wybór pozostaje bez zmian: Wayland używa `wl-copy`/`wl-paste`, a X11 `xclip` lub `xsel`.
 
@@ -26,4 +26,4 @@ Wykryte środowisko: Arch Linux, połączenie SSH, tmux 3.8 i Kitty. Dostępne b
 
 ## Walidacja
 
-Sprawdziłem składnię i aktualne zachowanie providera w źródle Neovima: `vim.ui.clipboard.osc52` wysyła kopię przez OSC 52, a przy wklejaniu czeka na odpowiedź terminala do 10 sekund. Próba uruchomienia Neovima w trybie headless do inspekcji providera zakończyła się błędem zapisu pliku ShaDa, ponieważ środowisko diagnostyczne ma katalog stanu tylko do odczytu. Nie przeprowadzono testu kopiowania w interaktywnej sesji SSH.
+Sprawdziłem źródło providera Neovima: jego funkcja wklejania czeka na odpowiedź terminala do 10 sekund. Próba uruchomienia Neovima w trybie headless do inspekcji providera zakończyła się błędem zapisu pliku ShaDa, ponieważ środowisko diagnostyczne ma katalog stanu tylko do odczytu. Późniejszy komunikat użytkownika potwierdził brak odpowiedzi OSC 52 w sesji Kitty/tmux, więc provider SSH nie czeka już przy wklejaniu. Nie przeprowadzono testu kopiowania w interaktywnej sesji SSH.
