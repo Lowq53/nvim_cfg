@@ -1,18 +1,39 @@
 -- C:/Users/LOWq_53/AppData/Local/nvim_cfg/nvim_dev/lua/plugins/session_manager_dev.lua
-local local_session_manager_dir = vim.fn.has("win32") == 1
-	and "C:/dev/nvimdev/nvim-session-manager"
+local local_session_manager_dir = vim.fn.has("win32") == 1 and "C:/dev/nvimdev/nvim-session-manager"
 	or (vim.fn.stdpath("config") .. "/plugins/nvim-session-manager")
 local local_session_manager_available = vim.fn.isdirectory(local_session_manager_dir) == 1
 
 return {
 	{
 		"Lowq53/nvim-session-manager",
+		branch = "main",
+		enable = true,
+		lazy = false,
 		enabled = false, -- Wyłącz wersję pobieraną z repozytorium; używaj lokalnej kopii poniżej.
+		dependencies = {
+			"nvim-lua/plenary.nvim",
+			"nvim-telescope/telescope.nvim",
+		},
+		cmd = { "Smgr save", "Smgr restore", "Smgr list" },
+
+		config = function()
+			require("session_manager").setup({
+				base_dir = vim.fs.normalize(vim.fn.stdpath("data") .. "/sessions"),
+				help_mode = "float", -- "notify" | "float" | "preview"
+			})
+		end,
+
+		keys = {
+			{ "<leader>sm", "<cmd>Ss main<CR>", desc = "Save Main Session" },
+			{ "<leader>rm", "<cmd>Sr main<CR>", desc = "Restore Main Session" },
+			{ "<leader>sl", "<cmd>Sl<CR>", desc = "List Sessions" },
+		},
 	},
 	{
 		dir = local_session_manager_dir,
 		enabled = local_session_manager_available,
 		name = "local-session-manager",
+		branch = "main",
 		lazy = false,
 
 		dependencies = {
