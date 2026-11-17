@@ -1,6 +1,13 @@
 local scratch_dir = vim.fn.stdpath("data") .. "/scratch"
 local scratch_path = scratch_dir .. "/scratch.txt"
 
+vim.keymap.set(
+	"n",
+	"<leader>gl",
+	":Git log --graph --abbrev-commit --date=short --pretty=format:'%h %ad %<(6,trunc)%an > %s%d' --all -17<CR>",
+	{ desc = "Fugitive Git Log" }
+)
+
 _G.as = function(cmd)
 	vim.fn.mkdir(scratch_dir, "p")
 	local output = vim.api.nvim_exec2(cmd, { output = true }).output
