@@ -1,0 +1,11 @@
+-- local.lua — konfiguracja lokalna maszyny (gitignored, NIE commituj!)
+-- Skopiuj ten plik jako local.lua w lua/config/ i dostosuj:
+
+-- Nadpisz ścieżki projektów i narzędzi, jeśli różnią się od domyślnych:
+-- vim.env.CODE_DIR = "/home/user/code_data"
+-- vim.env.TOOLS_DIR = "/home/user/tools"
+-- vim.env.DOTS_DIR = "/home/user/.dotfiles"
+
+-- API Keys (opcjonalnie):
+-- vim.env.API_GEMINI_KEY = "twoj_klucz"
+-- vim.env.API_OR_KEY = "twoj_klucz_openrouter"

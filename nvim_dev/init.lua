@@ -1,4 +1,4 @@
--- C:/Users/LOWq_53/AppData/Local/nvim_cfg/nvim_dev/init.luy
+-- /home/lowq53/.dotfiles/nvim_cfg/nvim_dev/init.lua
 -- ~/.config/nvim/init.lua
 -- only require here pls
 local debug_log = vim.fn.stdpath("cache") .. "/nvim-diagnostic-debug.log"

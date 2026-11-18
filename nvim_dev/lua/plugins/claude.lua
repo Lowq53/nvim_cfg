@@ -86,7 +86,6 @@ return {
 			hints = { enabled = true },
 			windows = {
 				position = "right",
-				wrap = true,
 				width = 30,
 				sidebar_header = {
 					align = "center",

@@ -7,6 +7,8 @@ local modules = {
   "lua_executor",
   "scratch",
   "session",
+  "hit_enter_guard",
+  "rtp_analyzer",
 }
 
 ---@param opts? table Opcjonalna konfiguracja dla modułów

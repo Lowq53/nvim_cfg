@@ -92,3 +92,6 @@ vim.opt.foldlevelstart = 99
 -- Wbudowane pluginy ładujemy przez packadd, nie przez managera paczek
 vim.cmd("packadd cfilter")
 vim.cmd("filetype plugin indent on")
+
+-- Zapobiegaj irytującym promptom "Press ENTER or type command to continue"
+vim.opt.shortmess:append("sWAIc")
