@@ -7,9 +7,8 @@ return {
 	{
 		"Lowq53/nvim-session-manager",
 		branch = "main",
-		enable = true,
 		lazy = false,
-		enabled = false, -- Wyłącz wersję pobieraną z repozytorium; używaj lokalnej kopii poniżej.
+		enabled = true,
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			"nvim-telescope/telescope.nvim",
@@ -31,7 +30,7 @@ return {
 	},
 	{
 		dir = local_session_manager_dir,
-		enabled = local_session_manager_available,
+		enabled = false, -- Wyłączona lokalna kopia na rzecz wersji z Git powyżej.
 		name = "local-session-manager",
 		branch = "main",
 		lazy = false,
