@@ -44,5 +44,11 @@ return {
 	{
 		"tpope/vim-fugitive",
 		cmd = { "Git", "G", "Gdiffsplit", "Gvdiffsplit" },
+  keys = {
+    { "<leader>gl", "<cmd>vert Git log --oneline -n 50<CR>",        desc = "Log oneline (repo)" },
+    { "<leader>gg", "<cmd>vert Git log --oneline --graph --all<CR>", desc = "Log oneline graph" },
+    { "<leader>gf", "<cmd>vert Git log --oneline -- %<CR>",          desc = "Log oneline (ten plik)" },
+    { "<leader>gs", "<cmd>vert Git<CR>",                             desc = "Status" },
+  },
 	},
 }
