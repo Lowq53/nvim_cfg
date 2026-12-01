@@ -71,11 +71,11 @@ return {
 				{ ".sr", tb("resume"), desc = "Resume" },
 
 				-- NVIM CONFIG
-				{
-					"<leader>fc",
-					tb("find_files", { cwd = vim.fn.stdpath("config"), hidden = true }),
-					desc = "Find nvim config",
-				},
+				-- {
+				-- 	"<leader>fc",
+				-- 	tb("find_files", { cwd = vim.fn.stdpath("config"), hidden = true }),
+				-- 	desc = "Find nvim config",
+				-- },
 			
 
 
@@ -190,6 +190,67 @@ return {
 							"!**/.git/*",
 						},
 					},
+					git_bcommits = {
+						use_file_path = true,
+						on_complete = {
+							function(picker)
+								vim.schedule(function()
+									if picker and picker.results_win and vim.api.nvim_win_is_valid(picker.results_win) then
+										picker:set_selection(picker:get_selection_row())
+										vim.cmd("redraw")
+									end
+								end)
+							end,
+						},
+						git_command = {
+							"git",
+							"log",
+							"--pretty=format:%h %ad %s",
+							"--date=short",
+							"--abbrev-commit",
+							"--follow",
+						},
+						entry_maker = (function()
+							local entry_display = require("telescope.pickers.entry_display")
+							local make_entry = require("telescope.make_entry")
+							local displayer = entry_display.create({
+								separator = " ",
+								items = {
+									{ width = 10 },
+									{ width = 8 },
+									{ remaining = true },
+								},
+							})
+							local make_display = function(entry)
+								return displayer({
+									{ entry.date, "TelescopeResultsComment" },
+									{ entry.value, "TelescopeResultsIdentifier" },
+									entry.msg,
+								})
+							end
+							return function(line)
+								if not line or line == "" then
+									return nil
+								end
+								local sha, date, msg = string.match(line, "^([^ ]+) ([^ ]+) (.*)$")
+								if not sha then
+									sha = line
+									date = ""
+									msg = "<empty commit message>"
+								elseif msg == "" then
+									msg = "<empty commit message>"
+								end
+								return make_entry.set_default_entry_mt({
+									value = sha,
+									ordinal = date .. " " .. sha .. " " .. msg,
+									msg = msg,
+									date = date,
+									current_file = vim.api.nvim_buf_get_name(0),
+									display = make_display,
+								}, {})
+							end
+						end)(),
+					},
 					extensions = {},
 					["ui-select"] = {
 						require("telescope.themes").get_dropdown(),
@@ -250,29 +311,11 @@ return {
 			-- PROJECT DIRECTORIES - twoje katalogi robocze
 			-- ═══════════════════════════════════════════════════════════════
 			-- Current working directory
+
+
 			vim.keymap.set("n", "<leader>fy", function()
 				builtin.find_files({ cwd = vim.fn.getcwd(), hidden = true })
 			end, { desc = "[F]ind cwd" })
-
-			-- Code data (Windows)
-			vim.keymap.set("n", "<leader>fd", function()
-
-				builtin.find_files({
-					cwd = "C:/code_data/",
-					hidden = true,
-					no_ignore = true,
-					follow = true,
-					find_command = {
-						"rg",
-						"--files",
-						"--hidden",
-						"--no-ignore",
-						"--glob",
-						"!**/.git/*",
-					},
-				})
-			end, { desc = "[F]ind code_[D]ata" })
-
 			-- Programming do
 			vim.keymap.set("n", "<leader>fp", function()
 				builtin.find_files({ cwd = "E:/Tools/BPY_Scripts/programming_do/", follow = true })

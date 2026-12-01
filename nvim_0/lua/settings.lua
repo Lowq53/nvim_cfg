@@ -2,6 +2,7 @@ vim.opt.number = true
 -- ignoring case sensivity
 vim.opt.ignorecase = true
 vim.opt.rnu = true
+vim.opt.splitright = true
 vim.g.mapleader = "\\"
 vim.g.maplocalleader = "\\"
 
