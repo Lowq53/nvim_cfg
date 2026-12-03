@@ -1,6 +1,8 @@
 return {
-  {
-    'Lowq53/nvim-session-manager',
+  { 
+dir='/home/lowq53/dev/nvim-session-manager/lua/session_manager/',
+
+--'Lowq53/nvim-session-manager',
     dependencies = {
       'nvim-lua/plenary.nvim',
     },
