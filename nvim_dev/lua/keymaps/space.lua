@@ -22,7 +22,7 @@ end, { desc = "Kopiuj pełną ścieżkę pliku" })
 vim.keymap.set("n", "<space>x", "<cmd>source %<CR>", { desc = "Source current file" })
 
 -- Przeładowuje główny plik konfiguracyjny ($MYVIMRC)
-vim.keymap.set("n", "<space>v", function()
+vim.keymap.set("n", "<space>R", function()
 	vim.cmd("source $MYVIMRC")
 	vim.notify("Przeładowano $MYVIMRC", vim.log.levels.INFO)
 end, { desc = "Source $MYVIMRC" })
