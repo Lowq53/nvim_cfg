@@ -6,7 +6,7 @@ local local_session_manager_available = vim.fn.isdirectory(local_session_manager
 return {
 	{
 		"Lowq53/nvim-session-manager",
-		branch = "main",
+		branch = "main_for_linux",
 		lazy = false,
 		enabled = true,
 		dependencies = {
