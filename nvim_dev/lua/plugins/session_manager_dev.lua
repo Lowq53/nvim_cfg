@@ -23,6 +23,7 @@ return {
 		end,
 
 		keys = {
+			{ "<leader>o", "<cmd>Smgr list<CR>", desc = "Open / List Sessions" },
 			{ "<leader>sm", "<cmd>Ss main<CR>", desc = "Save Main Session" },
 			{ "<leader>rm", "<cmd>Sr main<CR>", desc = "Restore Main Session" },
 			{ "<leader>sl", "<cmd>Sl<CR>", desc = "List Sessions" },
@@ -49,6 +50,7 @@ return {
 		end,
 
 		keys = {
+			{ "<leader>o", "<cmd>Smgr list<CR>", desc = "Open / List Sessions" },
 			{ "<leader>sm", "<cmd>Ss main<CR>", desc = "Save Main Session" },
 			{ "<leader>rm", "<cmd>Sr main<CR>", desc = "Restore Main Session" },
 			{ "<leader>sl", "<cmd>Sl<CR>", desc = "List Sessions" },
