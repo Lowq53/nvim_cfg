@@ -48,7 +48,7 @@ vim.keymap.set("n", "<leader>tc", function()
 end, { desc = "Terminal: Cygwin / Bash" })
 
 -- Linux ZSH Terminal
-vim.keymap.set("n", "<leader>tz", function(m
+vim.keymap.set("n", "<leader>tz", function(
 	local cmd = vim.fn.executable("zsh") == 1 and "zsh" or platform.shell
 	vim.cmd("vsplit")
 	vim.cmd("term " .. cmd)
