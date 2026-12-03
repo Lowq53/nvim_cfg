@@ -25,13 +25,17 @@ return {
 		cmd = { "DiffviewOpen", "DiffviewFileHistory" },
 		dependencies = { "nvim-lua/plenary.nvim" },
 		opts = {},
+		keys = {
+			{ ".dv", "<cmd>DiffviewOpen<cr>", desc = "Diff view open" },
+			{ ".dc", "<cmd>DiffviewClose<cr>", desc = "Diff view close" },
+		},
 	},
 
 	{
 		"NeogitOrg/neogit",
 		dependencies = {
-			"nvim-lua/plenary.nvim",
 			"sindrets/diffview.nvim",
+			"nvim-lua/plenary.nvim",
 			"nvim-telescope/telescope.nvim",
 		},
 		config = true,
@@ -43,8 +47,36 @@ return {
 
 	{
 		"tpope/vim-fugitive",
-		cmd = { "Git", "G", "Gdiffsplit", "Gvdiffsplit" },
-  keys = {
+		cmd = {
+			"Git",
+			"G",
+			"Gdiffsplit",
+			"Gvdiffsplit",
+			"Gread",
+			"Gwrite",
+			"Gedit",
+			"Gsplit",
+			"Gvsplit",
+			"Gtabedit",
+			"Gclog",
+			"Gllog",
+			"Ggrep",
+			"Glgrep",
+			"GMove",
+			"GDelete",
+			"GRename",
+			"GBrowse",
+		},
+		keys = {
+			{ "<leader>gn", function() if pcall(vim.cmd, "cnext") then vim.cmd("only") vim.cmd("Gvdiffsplit !^") end end, desc = "Git: Następny commit pliku + diff vs rodzic",
+			},
+			{ "<leader>gp", function() if pcall(vim.cmd, "cprev") then vim.cmd("only") vim.cmd("Gvdiffsplit !^") end end, desc = "Git: Poprzedni commit pliku + diff vs rodzic",
+			},
+			{ "<space>gn", function() if pcall(vim.cmd, "cnext") then vim.cmd("only") vim.cmd("Gvdiffsplit !^") end end, desc = "Git: Następny commit pliku + diff vs rodzic (spacja)",
+			},
+			{ "<space>gp", function() if pcall(vim.cmd, "cprev") then vim.cmd("only") vim.cmd("Gvdiffsplit !^") end end, desc = "Git: Poprzedni commit pliku + diff vs rodzic (spacja)",
+			},
+
     { "<leader>gl", "<cmd>vert Git log --oneline -n 50<CR>",        desc = "Log oneline (repo)" },
     { "<leader>gg", "<cmd>vert Git log --oneline --graph --all<CR>", desc = "Log oneline graph" },
     { "<leader>gf", "<cmd>vert Git log --oneline -- %<CR>",          desc = "Log oneline (ten plik)" },
