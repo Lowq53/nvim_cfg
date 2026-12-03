@@ -21,6 +21,12 @@ end, { desc = "Kopiuj pełną ścieżkę pliku" })
 --Wy konuje aktualny plik (source)
 vim.keymap.set("n", "<space>x", "<cmd>source %<CR>", { desc = "Source current file" })
 
+-- Przeładowuje główny plik konfiguracyjny ($MYVIMRC)
+vim.keymap.set("n", "<space>v", function()
+	vim.cmd("source $MYVIMRC")
+	vim.notify("Przeładowano $MYVIMRC", vim.log.levels.INFO)
+end, { desc = "Source $MYVIMRC" })
+
 -- DODATKOWO: Wykonuje tylko zaznaczony fragment (Visual Mode)
 vim.keymap.set("v", "<space>x", ":source<CR>", { desc = "Source selection" })
 vim.keymap.set("n", "<space>d", function()
