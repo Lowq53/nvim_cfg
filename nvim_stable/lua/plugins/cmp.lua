@@ -126,6 +126,9 @@ return {
 			"rafamadriz/friendly-snippets",
 		},
 		opts = {
+			enabled = function()
+				return vim.bo.filetype ~= "oil"
+			end,
 			keymap = {
 				preset = "default",
 				["<C-space>"] = { "show", "hide" },

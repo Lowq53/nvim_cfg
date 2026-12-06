@@ -88,6 +88,12 @@ ins_left({
 })
 
 ins_left({
+	"branch",
+	icon = "",
+	color = { fg = "#61AFEF", gui = "bold" },
+})
+
+ins_left({
 	-- mode component
 	function()
 		return ""
@@ -157,6 +163,14 @@ ins_left({
 })
 
 ins_left({
+	function()
+		return vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
+	end,
+	icon = "󰉋",
+	color = { fg = "#61AFEF", gui = "bold" },
+})
+
+ins_left({
 	-- Lsp server name .
 	function()
 		local msg = "No Active Lsp"
@@ -190,12 +204,6 @@ ins_right({
 	fmt = string.upper,
 	icons_enabled = false, -- I think icons are cool but Eviline doesn't have them. sigh
 	color = { fg = colors.green, gui = "bold" },
-})
-
-ins_right({
-	"branch",
-	icon = "",
-	color = { fg = colors.violet, gui = "bold" },
 })
 
 ins_right({
