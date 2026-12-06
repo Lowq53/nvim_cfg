@@ -22,7 +22,7 @@ require("config.ui").setup()
 -- 7. Konfiguracja zależna od systemu (Windows/PowerShell)
 local platform = require("utils.platform")
 platform.if_windows(function()
-	pcall(require, "config.pwsh")
+  pcall(require, "config.pwsh")
 end)
 
 -- 8. Opcjonalna lokalna konfiguracja użytkownika (jeśli istnieje lua/config/local.lua)

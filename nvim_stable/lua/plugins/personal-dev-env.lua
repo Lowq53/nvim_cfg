@@ -35,7 +35,7 @@ return {
 		},
 	},
 
-	{ "neovim/nvim-lspconfig", lazy = true },
+	{ "neovim/nvim-lspconfig", event = { "BufReadPre", "BufNewFile" } },
 
 	{
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
