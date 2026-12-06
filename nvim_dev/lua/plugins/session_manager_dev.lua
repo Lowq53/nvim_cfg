@@ -5,7 +5,7 @@ local local_session_manager_available = vim.fn.isdirectory(local_session_manager
 
 return {
 	{
-dir='/home/lowq53/dev/nvim-session-manager/',
+		"https://github.com/Lowq53/nvim-session-manager",
 
 		--"Lowq53/nvim-session-manager",
 		branch = "main_for_linux",
@@ -20,10 +20,9 @@ dir='/home/lowq53/dev/nvim-session-manager/',
 		config = function()
 			require("session_manager").setup({
 				base_dir = vim.fs.normalize(vim.fn.stdpath("data") .. "/sessions"),
-				help_mode = "float", -- "notify" | "float" | "preview"
+				help_mode = "float",
 			})
 		end,
-
 		keys = {
 			{ "<leader>o", "<cmd>Smgr list<CR>", desc = "Open / List Sessions" },
 			{ "<leader>sm", "<cmd>Ss main<CR>", desc = "Save Main Session" },
@@ -32,6 +31,7 @@ dir='/home/lowq53/dev/nvim-session-manager/',
 		},
 	},
 	{
+
 		dir = local_session_manager_dir,
 		enabled = false, -- Wyłączona lokalna kopia na rzecz wersji z Git powyżej.
 		name = "local-session-manager",

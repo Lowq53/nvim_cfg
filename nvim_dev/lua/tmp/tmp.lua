@@ -7,6 +7,29 @@ vim.keymap.set(
 	":Git log --graph --abbrev-commit --date=short --pretty=format:'%h %ad %<(6,trunc)%an > %s%d' --all -17<CR>",
 	{ desc = "Fugitive Git Log" }
 )
+-- keymap do wykonywania kodu output w clipboard
+vim.keymap.set("v", "<leader>rr", function()
+	local start_line = vim.fn.line("'<")
+	local end_line = vim.fn.line("'>")
+	local lines = vim.api.nvim_buf_get_lines(0, start_line - 1, end_line, false)
+
+	local output = {}
+
+	for _, line in ipairs(lines) do
+		line = vim.trim(line)
+
+		if line ~= "" and not line:match("^%-%-") then
+			local ok, result = pcall(vim.api.nvim_exec2, line, { output = true })
+
+			table.insert(output, "> " .. line)
+			table.insert(output, ok and result.output or ("ERROR: " .. tostring(result)))
+		end
+	end
+
+	local result = table.concat(output, "\n")
+	vim.fn.setreg("+", result)
+	vim.notify("Output copied to clipboard", vim.log.levels.INFO)
+end, { desc = "Run selected Nvim commands and copy output" })
 
 _G.as = function(cmd)
 	vim.fn.mkdir(scratch_dir, "p")
